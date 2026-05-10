@@ -7,19 +7,19 @@ const reviews = [
     name: "Elena G.",
     text: "Absolutely the best nail salon experience I've ever had. The attention to detail is unmatched, and the space is so serene.",
     rating: 5,
-    img: "https://i.pravatar.cc/150?u=elena"
+    img: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=150&auto=format&fit=crop"
   },
   {
     name: "Jessica T.",
     text: "The AI preview helped me choose a chrome finish I didn't think would suit my skin tone. It was perfect!",
     rating: 5,
-    img: "https://i.pravatar.cc/150?u=jessica"
+    img: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=150&auto=format&fit=crop"
   },
   {
     name: "Sofia R.",
     text: "Expert nail artists who actually care about nail health. My natural nails have never been stronger.",
     rating: 5,
-    img: "https://i.pravatar.cc/150?u=sofia"
+    img: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=150&auto=format&fit=crop"
   }
 ];
 
@@ -55,7 +55,7 @@ export default function Testimonials() {
               </p>
 
               <div className="flex items-center gap-4">
-                <img src={rev.img} alt={rev.name} className="w-12 h-12 rounded-full border-2 border-white grayscale hover:grayscale-0 transition-all duration-500" />
+                <img src={rev.img} alt={rev.name} className="w-12 h-12 rounded-full border-2 border-white grayscale hover:grayscale-0 transition-all duration-500" referrerPolicy="no-referrer" />
                 <div>
                   <h4 className="font-bold text-brand-black text-sm">{rev.name}</h4>
                   <p className="text-[10px] uppercase tracking-widest text-brand-black/30">Verified Client</p>
@@ -70,13 +70,18 @@ export default function Testimonials() {
            <div className="flex flex-col gap-12 items-center">
               <h3 className="text-3xl font-serif text-brand-black">As seen on Instagram</h3>
               <div className="flex flex-wrap justify-center gap-6">
-                 {[1,2,3,4].map(i => (
+                 {[
+                   "https://images.unsplash.com/photo-1604654894610-df490c96827c?q=80&w=300&auto=format&fit=crop",
+                   "https://images.unsplash.com/photo-1632345031435-0819199f896b?q=80&w=300&auto=format&fit=crop",
+                   "https://images.unsplash.com/photo-1519014816548-bf5fe059798b?q=80&w=300&auto=format&fit=crop",
+                   "https://images.unsplash.com/photo-1607779097040-26e80aa78e66?q=80&w=300&auto=format&fit=crop"
+                 ].map((img, i) => (
                     <motion.div 
                       whileHover={{ scale: 1.05 }}
                       key={i} 
                       className="w-48 h-64 rounded-2xl overflow-hidden grayscale hover:grayscale-0 transition-all cursor-pointer relative"
                     >
-                       <img src={`https://images.unsplash.com/photo-1604654894610-df490c96827c?q=80&w=300&auto=format&fit=crop&sig=${i}`} className="w-full h-full object-cover" />
+                       <img src={img} className="w-full h-full object-cover" referrerPolicy="no-referrer" />
                        <div className="absolute inset-0 bg-brand-black/20" />
                     </motion.div>
                  ))}

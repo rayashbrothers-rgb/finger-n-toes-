@@ -1,0 +1,39 @@
+{
+  "entities": {
+    "booking": {
+      "title": "Booking",
+      "description": "A nail salon appointment booking request",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Full name of the client" },
+        "phone": { "type": "string", "description": "Phone number of the client" },
+        "service": { "type": "string", "description": "Selected service ID/name" },
+        "date": { "type": "string", "format": "date-time", "description": "ISO date for the appointment" },
+        "time": { "type": "string", "description": "Preferred time slot" },
+        "notes": { "type": "string", "description": "Additional notes" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "cancelled"], "description": "Status of the booking" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the booking was made" }
+      },
+      "required": ["name", "phone", "service", "date", "time", "status", "createdAt"]
+    },
+    "admin": {
+      "title": "Admin",
+      "description": "System administrator with access to the dashboard",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "description": "Google email of the admin" }
+      },
+      "required": ["email"]
+    }
+  },
+  "firestore": {
+    "bookings": {
+      "schema": "booking",
+      "description": "Collection of all booking requests"
+    },
+    "admins": {
+      "schema": "admin",
+      "description": "List of authorized admin emails"
+    }
+  }
+}

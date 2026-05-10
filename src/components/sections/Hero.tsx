@@ -13,12 +13,26 @@ export default function Hero() {
 
       <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center z-10">
         <motion.div
-          initial={{ opacity: 0, x: -50 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
+          initial="hidden"
+          animate="visible"
+          variants={{
+            hidden: { opacity: 0 },
+            visible: {
+              opacity: 1,
+              transition: {
+                staggerChildren: 0.2
+              }
+            }
+          }}
           className="flex flex-col gap-8"
         >
-          <div className="inline-flex items-center gap-2 glass px-4 py-2 rounded-full w-fit">
+          <motion.div 
+            variants={{
+              hidden: { opacity: 0, y: 20 },
+              visible: { opacity: 1, y: 0 }
+            }}
+            className="inline-flex items-center gap-2 glass px-4 py-2 rounded-full w-fit"
+          >
             <div className="flex -space-x-2">
               {[1, 2, 3].map((i) => (
                 <div key={i} className="w-6 h-6 rounded-full border-2 border-white bg-brand-nude" />
@@ -27,20 +41,39 @@ export default function Hero() {
             <span className="text-xs font-semibold uppercase tracking-wider text-brand-black/60">
               4.8★ rating • 369+ Happy Clients
             </span>
-          </div>
+          </motion.div>
 
-          <h1 className="text-6xl md:text-8xl font-serif text-brand-black leading-[1.1]">
+          <motion.h1 
+            variants={{
+              hidden: { opacity: 0, y: 30 },
+              visible: { opacity: 1, y: 0 }
+            }}
+            transition={{ duration: 0.8 }}
+            className="text-6xl md:text-8xl font-serif text-brand-black leading-[1.1]"
+          >
             Elevated <br />
             <span className="italic text-brand-primary">Artistry</span> <br />
             at Your Fingertips
-          </h1>
+          </motion.h1>
 
-          <p className="text-lg text-brand-black/60 max-w-md leading-relaxed ml-1">
+          <motion.p 
+            variants={{
+              hidden: { opacity: 0, y: 20 },
+              visible: { opacity: 1, y: 0 }
+            }}
+            className="text-lg text-brand-black/60 max-w-md leading-relaxed ml-1"
+          >
             Experience luxury nail care in a serene, modern space. Effortless beauty, 
             tailored perfectly to your unique style.
-          </p>
+          </motion.p>
 
-          <div className="flex flex-col sm:flex-row gap-4 mt-4">
+          <motion.div 
+            variants={{
+              hidden: { opacity: 0, y: 20 },
+              visible: { opacity: 1, y: 0 }
+            }}
+            className="flex flex-col sm:flex-row gap-4 mt-4"
+          >
             <Button className="rounded-full h-16 px-10 text-lg bg-brand-black text-white hover:bg-brand-primary transition-all group">
               Book Appointment
               <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
@@ -48,7 +81,7 @@ export default function Hero() {
             <Button variant="outline" className="rounded-full h-16 px-10 text-lg border-brand-black/10 hover:bg-white transition-all">
               Explore Designs
             </Button>
-          </div>
+          </motion.div>
         </motion.div>
 
         <motion.div
@@ -60,9 +93,10 @@ export default function Hero() {
           {/* Main Hero Image Placeholder */}
           <div className="relative z-10 rounded-[3rem] overflow-hidden luxury-shadow border-[12px] border-white/40 aspect-[4/5] w-full max-w-[500px] mx-auto">
             <img 
-              src="https://images.unsplash.com/photo-1604654894610-df490c96827c?q=80&w=1000&auto=format&fit=crop" 
+              src="https://images.unsplash.com/photo-1632345031435-0819199f896b?q=80&w=1200&auto=format&fit=crop" 
               alt="Luxury Nail Art"
               className="w-full h-full object-cover"
+              referrerPolicy="no-referrer"
             />
           </div>
 
